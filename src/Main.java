@@ -1,15 +1,34 @@
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Sistema sis=new Sistema();
+        Scanner sc= new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        int opc1= 0, opc2= 0;
+        do {
+            opc1=sis.menu();
+            switch (opc1){
+                case 1:
+                    sis.CrearFigura();
+                    break;
+                case 2:
+                    sis.calculararea();
+                    break;
+                case 3:
+                    sis.calcularperimetro();
+                    break;
+                default:
+                    System.out.println("No existe esa opcion");
+                    break;
+            }
+            System.out.println("Quiere seleccionar otra opcion 1. Si/ 2. No");
+            System.out.println(">>");
+            opc2=sc.nextInt();
+        }while(opc2==1);
+
+
     }
 }
